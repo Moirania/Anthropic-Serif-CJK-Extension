@@ -1,62 +1,48 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Extend a Latin TrueType font with CJK, Latin Extended, Greek and Cyrillic.
+Rebuild a multilingual serif font from source, locally.
+
+This repository ships NO font binaries. You supply a legally obtained copy
+of the upstream Latin font, plus the two SIL OFL source families, and this
+script produces the composite on your own machine. See docs/COMPLIANCE.md
+for why the binaries are deliberately absent.
 
 The Latin font is the base: every original glyph id, advance, metric and
 OpenType layout lookup is preserved. New glyphs are always APPENDED, never
 inserted, so existing GSUB/GPOS lookups keep pointing at the right glyphs.
 
-Two complementary outline sources are used:
+Outline sources:
 
-  * CJK: Noto Serif CJK SC (Source Han Serif), CFF cubic outlines. Converted
-    with cu2qu to TrueType quadratics, scaled from 1000 to 2000 UPM.
-  * Latin Extended / Greek / Cyrillic: Noto Serif variable font, instanced at
-    wght=500 (matching the CJK Medium), glyf outlines. Composite glyphs are
-    decomposed and coordinates scaled from 1000 to 2000 UPM.
+  * CJK, kana, Hangul, CJK symbols: Noto Serif CJK SC (Source Han Serif),
+    CFF cubic outlines. Converted with cu2qu to TrueType quadratics and
+    scaled from 1000 to 2000 UPM.
+  * Latin Extended / Greek / Cyrillic: Noto Serif variable font instanced
+    at wght=500, glyf outlines decomposed and scaled to 2000 UPM.
 
-Typical use, producing the two independent builds:
+Four presets reproduce the four coverage levels. One command each:
 
-    # 1.1.0 multilingual
     python3 scripts/build_cjk.py \
-        --latin /path/to/AnthropicSerifWebText.ttf \
-        --cjk-ttc /path/to/NotoSerifCJK-Medium.ttc \
-        --lgc-font "/path/to/NotoSerif[wdth,wght].ttf" \
-        --out ./fonts/multilingual/AnthropicSerifWebText-Multilingual.ttf
+        --latin /path/to/your/AnthropicSerifWebText.ttf \
+        --source-dir /path/to/noto-fonts \
+        --preset cjk
 
-    # 1.0.0 cjk-only
-    python3 scripts/build_cjk.py \
-        --latin /path/to/AnthropicSerifWebText.ttf \
-        --cjk-ttc /path/to/NotoSerifCJK-Medium.ttc \
-        --no-lgc \
-        --out ./fonts/cjk-only/AnthropicSerifWebText-CJK-Only.ttf
+    # other presets: cjk-bold, multilingual, full
 
-    # 1.2.0 full (adds kana, Hangul and all remaining CJK symbols)
-    python3 scripts/build_cjk.py \
-        --latin /path/to/AnthropicSerifWebText.ttf \
-        --cjk-ttc /path/to/NotoSerifCJK-Medium.ttc \
-        --lgc-font "/path/to/NotoSerif[wdth,wght].ttf" \
-        --full \
-        --out ./fonts/full/AnthropicSerifWebText-Full.ttf
+By default the output is written to build/ (gitignored) and the internal
+family name is changed to "Serif CJK Extension", so the result carries no
+upstream brand name. Pass --keep-upstream-name to reproduce the original
+naming exactly, or --family-name "Your Name" to choose another.
 
-    # 1.0.0-cjk-bold (same CJK-only coverage, heavier Chinese outlines)
-    python3 scripts/build_cjk.py \
-        --latin /path/to/AnthropicSerifWebText.ttf \
-        --cjk-ttc /path/to/NotoSerifCJK-Bold.ttc \
-        --no-lgc \
-        --version-string "Version 1.000 CJK Bold" \
-        --out ./fonts/cjk-only-bold/AnthropicSerifWebText-CJK-Only-Bold.ttf
+The --source-dir directory must contain NotoSerifCJK-Medium.ttc (and
+Bold.ttc for the cjk-bold preset) and, for the multilingual / full presets,
+a Noto Serif variable font. Override individual paths with --cjk-ttc and
+--lgc-font. See docs/BUILD.md for the exact layout.
 
-The four outputs are independent: run any of them. The CJK source path
-controls the Chinese weight; point --cjk-ttc at SemiBold.ttc or Light.ttc
-to produce a different optical match without changing coverage. Never
-write a new build over an existing file. Pass --no-cjk to build a
-Latin/Greek/Cyrillic-only extension (useful for testing).
-
-Requires: fontTools, brotli (only for a subsequent WOFF2 conversion).
+Requires: fontTools; brotli only for scripts/make_woff2.py.
 Both outline sources are under the SIL Open Font License 1.1; see OFL.txt
 and FONTLOG.txt. The upstream Latin font is proprietary and is NOT
-relicensed by this script. See docs/COMPLIANCE.md.
+relicensed by this script.
 """
 import argparse
 import os
@@ -67,8 +53,10 @@ from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.ttLib.tables import O_S_2f_2 as os2_ranges
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from add_rare_cjk import add_rare_cjk_glyphs
 from fontTools.varLib.instancer import instantiateVariableFont
 
 
@@ -225,10 +213,64 @@ def add_lgc_glyphs(base, used, glyf, hmtx, lgc, scale, todo):
     return new_names, new_cps, failed
 
 
+# The upstream Latin base maps these four LOWERCASE code points to the
+# CAPITAL glyphs uni01CD / uni01CF / uni01D1 / uni01D3. Because the build
+# normally skips every code point already present in the upstream cmap, the
+# mistake would otherwise be inherited. Rebuild the four lowercase caron
+# letters from the upstream's own components so they match its lowercase
+# style exactly. 01D0 uses the dotless i so the caron does not collide
+# with the dot.
+PINYIN_CARON_FIX = (
+    (0x01CE, "a",        "acaron",  562),
+    (0x01D0, "dotlessi", "icaron",  310),
+    (0x01D2, "o",        "ocaron",  573),
+    (0x01D4, "u",        "ucaron",  624),
+)
+
+
+def add_pinyin_caron_glyphs(base, used, glyf, hmtx):
+    """Append four composite glyphs built from the base font's components."""
+    names, mapping = [], {}
+    for cp, component, name, dx in PINYIN_CARON_FIX:
+        if name in used:
+            name = "pinyin%X" % cp
+        pen = TTGlyphPen(glyf)
+        pen.addComponent(component, (1, 0, 0, 1, 0, 0))
+        pen.addComponent("uni030C", (1, 0, 0, 1, dx, 0))
+        g = pen.glyph()
+        g.recalcBounds(glyf)
+        glyf.glyphs[name] = g
+        hmtx.metrics[name] = (hmtx[component][0], hmtx[component][1])
+        used.add(name)
+        names.append(name)
+        mapping[cp] = name
+    return names, mapping
+
+
+PRESETS = {
+    "cjk": dict(weight="Medium", lgc=False, full=False,
+                suffix="CJK", version="Version 1.000"),
+    "cjk-bold": dict(weight="Bold", lgc=False, full=False,
+                     suffix="CJK-Bold", version="Version 1.000 CJK Bold"),
+    "multilingual": dict(weight="Medium", lgc=True, full=False,
+                         suffix="Multilingual", version="Version 1.100"),
+    "full": dict(weight="Medium", lgc=True, full=True,
+                 suffix="Full", version="Version 1.200"),
+}
+
+DEFAULT_FAMILY = "Serif CJK Extension"
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--latin", required=True, help="upstream Latin TTF")
+    ap.add_argument("--latin", required=True,
+                    help="your own legally obtained copy of the upstream Latin TTF")
+    ap.add_argument("--preset", choices=sorted(PRESETS), default=None,
+                    help="coverage/weight preset; sets most other options")
+    ap.add_argument("--source-dir", default=None,
+                    help="directory holding the Noto Serif CJK TTCs and the "
+                         "Noto Serif variable font")
     ap.add_argument("--cjk-ttc", default=None, help="Noto Serif CJK TTC or OTF")
     ap.add_argument("--cjk-face", type=int, default=2,
                     help="TTC face index, 2 = Simplified Chinese (default)")
@@ -236,22 +278,57 @@ def main():
                     help="Noto Serif variable font for Latin/Greek/Cyrillic")
     ap.add_argument("--lgc-weight", type=float, default=500,
                     help="instance wght of the LGC source (default 500)")
-    ap.add_argument("--out", required=True, help="output TTF path")
+    ap.add_argument("--out", default=None, help="output TTF path")
     ap.add_argument("--max-err", type=float, default=0.5,
                     help="cu2qu max error in source units (default 0.5)")
     ap.add_argument("--family-name", default=None,
-                    help="replace internal family names (conservative builds)")
+                    help="replace internal family names (default: %s)" % DEFAULT_FAMILY)
+    ap.add_argument("--keep-upstream-name", action="store_true",
+                    help="keep the upstream family name instead of renaming")
     ap.add_argument("--version-string", default=None,
-                    help="override the nameID 5 version string, e.g. "
-                         "'Version 1.000 CJK Bold'")
+                    help="override the nameID 5 version string")
     ap.add_argument("--no-cjk", action="store_true", help="skip the CJK source")
     ap.add_argument("--no-lgc", action="store_true", help="skip the LGC source")
     ap.add_argument("--full", action="store_true",
                     help="add every remaining CJK source code point: kana, "
-                         "Hangul syllables/jamo and CJK symbols (1.2.0)")
+                         "Hangul syllables/jamo and CJK symbols")
     ap.add_argument("--limit", type=int, default=0,
                     help="convert only a small sample, for debugging")
     args = ap.parse_args()
+
+    # ------------------------------------------------------------- presets
+    if args.preset:
+        p = PRESETS[args.preset]
+        args.full = p["full"]
+        args.no_lgc = not p["lgc"]
+        if args.version_string is None:
+            args.version_string = p["version"]
+        if args.out is None:
+            args.out = os.path.join("build", "SerifCJKExtension-%s.ttf" % p["suffix"])
+        if args.cjk_ttc is None:
+            if not args.source_dir:
+                sys.exit("--preset needs --source-dir or --cjk-ttc")
+            args.cjk_ttc = os.path.join(
+                args.source_dir, "NotoSerifCJK-%s.ttc" % p["weight"])
+        if p["lgc"] and args.lgc_font is None:
+            if not args.source_dir:
+                sys.exit("this preset needs --source-dir or --lgc-font")
+            for candidate in ("NotoSerif[wdth,wght].ttf",
+                              "NotoSerif-VF.ttf", "NotoSerif[wght].ttf"):
+                path = os.path.join(args.source_dir, candidate)
+                if os.path.isfile(path):
+                    args.lgc_font = path
+                    break
+            if args.lgc_font is None:
+                sys.exit("Noto Serif variable font not found in --source-dir; "
+                         "pass --lgc-font explicitly")
+    if args.out is None:
+        sys.exit("provide --out or use --preset")
+    if args.family_name is None and not args.keep_upstream_name:
+        args.family_name = DEFAULT_FAMILY
+    outdir = os.path.dirname(os.path.abspath(args.out))
+    if outdir and not os.path.isdir(outdir):
+        os.makedirs(outdir, exist_ok=True)
 
     for path in (args.latin, args.cjk_ttc, args.lgc_font):
         if path and not os.path.isfile(path):
@@ -343,6 +420,19 @@ def main():
         all_new += names
         all_cps.update(mapping)
 
+    # Always repair the four pinyin lowercase caron letters, for every
+    # preset and even when no LGC source is used.
+    pin_names, pin_map = add_pinyin_caron_glyphs(base, used, glyf, hmtx)
+    all_new += pin_names
+    all_cps.update(pin_map)
+
+    # Rare CJK Extension B code points absent from the Noto Serif CJK
+    # SC source (currently U+2A00B). Outlines come from the bundled
+    # OFL manifest so a source-only rebuild reproduces them offline.
+    rare_names, rare_map = add_rare_cjk_glyphs(base, used, glyf, hmtx)
+    all_new += rare_names
+    all_cps.update(rare_map)
+
     if not all_new:
         sys.exit("no glyphs produced")
     print("total new glyphs: %d" % len(all_new))
@@ -376,8 +466,17 @@ def main():
     os2 = base["OS/2"]
     os2.usFirstCharIndex = min(full)
     os2.usLastCharIndex = 0xFFFF
-    for i in range(1, 5):
-        setattr(os2, "usUnicodeRange%d" % i, 0xFFFFFFFF)
+    # Recompute the declared Unicode ranges from the real cmap. Leaving the
+    # upstream Latin font's bits in place made the font advertise only
+    # Western + Mathematical Operators ranges, so systems classified it as
+    # a math-symbol font instead of a Chinese / multilingual one.
+    _bits = os2_ranges.intersectUnicodeRanges(sorted(full))
+    for i, base_bit in enumerate((0, 32, 64, 96), 1):
+        word = 0
+        for b in _bits:
+            if base_bit <= b < base_bit + 32:
+                word |= 1 << (b - base_bit)
+        setattr(os2, "ulUnicodeRange%d" % i, word)
 
     xmin = ymin = 10 ** 9
     xmax = ymax = -10 ** 9

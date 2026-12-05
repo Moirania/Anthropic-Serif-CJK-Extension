@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this font, cite it as below, and state which build you used."
 title: "Anthropic Serif CJK Extension"
-abstract: "A multilingual extension of Anthropic Serif Web Text Regular, shipped as four independent builds: cjk-only 1.0.0 (31,004 CJK code points, 31,728 glyphs, Medium Chinese), cjk-only-bold 1.0.0 (identical coverage with heavier Bold Chinese outlines), multilingual 1.1.0 (adds Latin Extended, Greek, Cyrillic and shared marks, 33,901 glyphs), and full 1.2.0 (adds kana, 11,172 Hangul syllables, Jamo and CJK enclosed / squared symbols, 47,096 glyphs / 46,963 code points). Original Latin outlines and OpenType layout features are preserved. The upstream Latin outlines are proprietary; all added outlines are under SIL OFL 1.1; documentation and scripts are under MIT. See LICENSE."
+abstract: "Includes U+2A00B 𪀋 (nià), a Lisu surname character derived from Hanazono Mincho B under SIL OFL 1.1. A multilingual extension of Anthropic Serif Web Text Regular, shipped as four independent builds: cjk-only 1.0.0 (31,005 CJK code points, 31,729 glyphs, Medium Chinese), cjk-only-bold 1.0.0 (identical coverage with heavier Bold Chinese outlines), multilingual 1.1.0 (adds Latin Extended, Greek, Cyrillic and shared marks, 33,902 glyphs), and full 1.2.0 (adds kana, 11,172 Hangul syllables, Jamo and CJK enclosed / squared symbols, 47,097 glyphs / 46,964 code points). Original Latin outlines and OpenType layout features are preserved. The upstream Latin outlines are proprietary; all added outlines are under SIL OFL 1.1; documentation and scripts are under MIT. See LICENSE."
 authors:
   - family-names: "Lin"
     given-names: "Yingxue"

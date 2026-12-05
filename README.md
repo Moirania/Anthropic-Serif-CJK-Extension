@@ -1,6 +1,6 @@
 # Anthropic Serif CJK Extension
 
-[![Glyphs](https://img.shields.io/badge/Glyphs-47096-222118)](docs/CHARACTER-SET.md) [![Codepoints](https://img.shields.io/badge/Unicode-46963%20codepoints-222118)](docs/CHARACTER-SET.md) [![UPM](https://img.shields.io/badge/UPM-2000-222118)](docs/BUILD.md) [![Scripts](https://img.shields.io/badge/Scripts-CJK%20%2F%20Kana%20%2F%20Hangul%20%2F%20Latin%20%2F%20Greek%20%2F%20Cyrillic-A62E26)](docs/CHARACTER-SET.md) [![Outlines](https://img.shields.io/badge/Outlines-SIL%20OFL%201.1-A62E26)](OFL.txt) [![Upstream](https://img.shields.io/badge/Upstream-proprietary-746F64)](docs/COMPLIANCE.md) [![Builds](https://img.shields.io/badge/Builds-4%20independent-222118)](fonts/README.md)
+[![Glyphs](https://img.shields.io/badge/Glyphs-47097-222118)](docs/CHARACTER-SET.md) [![Codepoints](https://img.shields.io/badge/Unicode-46964%20codepoints-222118)](docs/CHARACTER-SET.md) [![UPM](https://img.shields.io/badge/UPM-2000-222118)](docs/BUILD.md) [![Scripts](https://img.shields.io/badge/Scripts-CJK%20%2F%20Kana%20%2F%20Hangul%20%2F%20Latin%20%2F%20Greek%20%2F%20Cyrillic-A62E26)](docs/CHARACTER-SET.md) [![Outlines](https://img.shields.io/badge/Outlines-SIL%20OFL%201.1-A62E26)](OFL.txt) [![Upstream](https://img.shields.io/badge/Upstream-proprietary-746F64)](docs/COMPLIANCE.md) [![Builds](https://img.shields.io/badge/Builds-4%20independent-222118)](fonts/README.md)
 
 给 **Anthropic Serif Web Text Regular** 补上一套完整的中日韩字符集，并进一步扩展到**拉丁扩展、希腊文、西里尔文**，同时公开可复现的构建过程、字符集明细与样张图。
 
@@ -27,10 +27,10 @@
 
 | 版本 | 收了什么 | 字形 | 什么时候用 |
 | --- | --- | --- | --- |
-| [cjk-only 1.0.0](fonts/cjk-only/) | 只补中文，中文用 Medium 字重 | 31,728 | 只要中文、要最小体积 |
-| [cjk-only-bold 1.0.0](fonts/cjk-only-bold/) | 与上一行**码位完全相同**，中文换成 Bold 字重 | 31,728 | 觉得中文偏细偏淡 |
-| [multilingual 1.1.0](fonts/multilingual/) | 中文 + 拉丁扩展 / 希腊 / 西里尔 | 33,901 | 中英希俄混排、IPA、polytonic 希腊 |
-| [full 1.2.0](fonts/full/) | 上面全部 + 假名 + 韩文 + CJK 符号 | 47,096 | 日文、韩文、带圈方块符号 |
+| [cjk-only 1.0.0](fonts/cjk-only/) | 只补中文，中文用 Medium 字重 | 31,729 | 只要中文、要最小体积 |
+| [cjk-only-bold 1.0.0](fonts/cjk-only-bold/) | 与上一行**码位完全相同**，中文换成 Bold 字重 | 31,729 | 觉得中文偏细偏淡 |
+| [multilingual 1.1.0](fonts/multilingual/) | 中文 + 拉丁扩展 / 希腊 / 西里尔 | 33,902 | 中英希俄混排、IPA、polytonic 希腊 |
+| [full 1.2.0](fonts/full/) | 上面全部 + 假名 + 韩文 + CJK 符号 | 47,097 | 日文、韩文、带圈方块符号 |
 
 体积与 Release：`cjk-only` 15.3 / 6.9 MB（`v1.0.0-cjk-only`），`cjk-only-bold` 15.3 / 7.2 MB（`v1.0.0-cjk-bold`），`multilingual` 15.6 / 7.0 MB（`v1.1.0-multilingual`），`full` 23.6 / 8.4 MB（`v1.2.0-full`），依次为 TTF / WOFF2。
 
@@ -53,11 +53,11 @@
 
 | 项目 | 数值 |
 | --- | --- |
-| 追加码位合计 | 46,372 |
-| 总字形数 | 47,096 |
-| cmap 可用码位 | 46,963（含非 BMP 字符 2,619 个） |
+| 追加码位合计 | 46,373 |
+| 总字形数 | 47,097 |
+| cmap 可用码位 | 46,964（含非 BMP 字符 2,620 个） |
 | 基本区 U+4E00–U+9FFF | 20,971 字 |
-| 扩展 A / 扩展 B–I | 6,582 / 2,306 字 |
+| 扩展 A / 扩展 B–I | 6,582 / 2,307 字 |
 | 韩文音节 U+AC00–U+D7A3 | 11,172 字 |
 | 平假名 / 片假名 / 音标扩展 / 汉文标记 | 93 / 96 / 16 / 16 |
 | 韩文 Jamo 与兼容 Jamo（含 Ext-A/B） | 451 |
@@ -95,6 +95,15 @@
 完整的双语排版样张（含标点、注音、部首、扩展区生僻字与简繁对照），四版通用：
 
 ![中英混排样张](assets/type-specimen-sheet.png)
+
+**拼音第三声修复**（2026-12-05）：`ǎ ǒ ǐ ǔ` 此前被上游错映射为大写，现已还原为小写带 caron；同时按真实 cmap 重算 OS/2 Unicode Range。
+
+![拼音修复前后对照](assets/pinyin-fix-comparison.png)
+
+**稀有姓氏补字 U+2A00B**（𪀋，nià）：云南丽江永胜县河腰村傈僳族姓氏，已收录于 Unicode 与 GB 18030-2022，但思源宋体的扩展 B 覆盖里没有它。现从 Hanazono Mincho B 按 SIL OFL 1.1 补入单字轮廓，与「中」「文」共用基线与全宽 1em。
+
+![U+2A00B 补字前后](assets/rare-cjk-2A00B-specimen.png)
+
 
 ## 快速开始
 
@@ -193,8 +202,8 @@ python3 scripts/build_cjk.py \
 │   ├── cjk-only-bold/   1.0.0-bold：同覆盖，中文加粗（Bold）
 │   ├── multilingual/    1.1.0：TTF + WOFF2，加拉丁/希腊/西里尔
 │   └── full/            1.2.0：TTF + WOFF2，再加假名/韩文/CJK 符号
-├── assets/              前后对比、字重对照、假名与韩文预览、多文种样张
-├── scripts/             build_cjk.py，可复现构建脚本
+├── assets/              前后对比、字重对照、假名韩文预览、拼音修复与 U+2A00B 补字对照、rare-cjk-glyphs.json
+├── scripts/             build_cjk.py（可复现构建）与 add_rare_cjk.py（稀有扩展区汉字注入）
 ├── docs/                使用、构建、字符集与合规文档
 ├── README.md            本文件
 ├── LICENSE              文档与脚本许可，以及字体文件的分层授权说明

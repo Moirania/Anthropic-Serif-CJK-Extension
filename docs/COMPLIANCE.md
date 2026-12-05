@@ -47,7 +47,7 @@ any further redistribution, obtain your own legal confirmation.
 
 ## 2. Added outlines under SIL OFL 1.1
 
-Two sources supply the added outlines, both under the SIL Open Font
+Three sources supply the added outlines, all under the SIL Open Font
 License 1.1:
 
 - Noto Serif CJK SC (Source Han Serif), copyright (c) 2014-2022 Adobe and
@@ -58,12 +58,24 @@ License 1.1:
 - Noto Serif from [notofonts/latin-greek-cyrillic](https://github.com/notofonts/latin-greek-cyrillic),
   Copyright 2022 The Noto Project Authors, for Latin Extended, Greek,
   Cyrillic and the shared marks. It was instanced at wght=500 before use.
-  All builds use the same two sources; no third font was introduced
-  for the kana and Hangul coverage. The `cjk-only-bold` variant is not a
+  Kana and Hangul coverage still comes only from Noto Serif CJK SC;
+  no separate font was introduced for it. The `cjk-only-bold` variant is not a
   new source either: it points the same Noto Serif CJK SC family at its
   **Bold** TTC (wght 700, same 44,746-code-point cmap) instead of the
   Medium TTC. The Adobe copyright line and the OFL obligations are
   therefore identical; only the outline instances differ.
+
+- Hanazono Mincho B (`HanaMinB.ttf`, version 20170904), Copyright (c)
+  2011 GlyphWiki Project, for one rare CJK Extension B character:
+  **U+2A00B 𪀋 (nià)**, a Lisu clan surname from Lijiang, Yunnan.
+  Debian's `copyright` file records a dual licence,
+  "Hanazono-Font-License or Open-Font-License"; this project takes the
+  **SIL Open Font License 1.1** path. The source's Reserved Font Names
+  ("Hanazono Font", "HanaMinA", "HanaMinB", "花園フォント", "花園明朝A",
+  "花園明朝B") are not used in any output font name. Copyright and the
+  OFL reference are written into `name` IDs 0 and 13; the scaled outline
+  and its provenance are stored in
+  [assets/rare-cjk-glyphs.json](../assets/rare-cjk-glyphs.json).
 
 The OFL permits use, study, modification, embedding and redistribution,
 including commercial use, subject to these conditions:

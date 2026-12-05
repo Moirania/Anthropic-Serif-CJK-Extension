@@ -9,10 +9,10 @@ Earlier builds are strict subsets:
 
 | Build | Added | Glyphs | Code points | Excludes |
 | --- | --- | --- | --- | --- |
-| 1.0.0 cjk-only | 31,004 | 31,728 | 31,595 | all LGC, kana, Hangul, CJK extra symbols |
-| 1.0.0-bold cjk-only-bold | 31,004 | 31,728 | 31,595 | same as 1.0.0 (weight variant only) |
-| 1.1.0 multilingual | 33,177 | 33,901 | 33,768 | kana, Hangul, CJK extra symbols |
-| 1.2.0 full | 46,372 | 47,096 | 46,963 | nothing from either source |
+| 1.0.0 cjk-only | 31,005 | 31,729 | 31,596 | all LGC, kana, Hangul, CJK extra symbols |
+| 1.0.0-bold cjk-only-bold | 31,005 | 31,729 | 31,596 | same as 1.0.0 (weight variant only) |
+| 1.1.0 multilingual | 33,178 | 33,902 | 33,769 | kana, Hangul, CJK extra symbols |
+| 1.2.0 full | 46,373 | 47,097 | 46,964 | nothing from either source |
 
 **1.0.0-bold has exactly the same cmap as 1.0.0**, glyph for glyph and code
 point for code point; every range table below applies identically to both.
@@ -27,22 +27,22 @@ comparison.
 
 | Metric | Value |
 | --- | --- |
-| Code points added | 46,372 |
-| Glyphs in the composite font | 47,096 |
-| Addressable code points (best cmap) | 46,963 |
+| Code points added | 46,373 |
+| Glyphs in the composite font | 47,097 |
+| Addressable code points (best cmap) | 46,964 |
 | Highest code point | U+3106C |
-| Non-BMP code points via format 12 cmap | 2,619 |
+| Non-BMP code points via format 12 cmap | 2,620 |
 | Original Latin code points retained | 628 |
 | GSUB / GPOS features retained | 19 / 2 |
 
 The format 12 subtable is built from the upstream Unicode BMP subtables
-(591 code points) plus the 46,372 added code points, giving 46,963 entries.
+(591 code points) plus the 46,373 added code points, giving 46,964 entries.
 The upstream font also has 37 code points that exist only in its Macintosh
 (1,0,6) subtable; those are deliberately left in that subtable so Mac
 applications keep resolving them to the original glyphs. All four original
 subtables are preserved untouched.
 
-The 2,619 non-BMP code points break down as 2,248 CJK Extensions B–F,
+The 2,620 non-BMP code points break down as 2,248 CJK Extensions B–F,
 55 compatibility supplement, 3 CJK Extensions G–I, 57 Latin Extended-F,
 31 Latin Extended-G, 167 Enclosed Alphanumeric Supplement (U+1F100–U+1F1FF)
 and 58 Enclosed Ideographic Supplement (U+1F200–U+1F2FF).
@@ -53,7 +53,7 @@ and 58 Enclosed Ideographic Supplement (U+1F200–U+1F2FF).
 | --- | --- | --- |
 | CJK Unified Ideographs, basic block | 20,971 | Noto Serif CJK SC Medium |
 | CJK Extension A | 6,582 | Noto Serif CJK SC Medium |
-| CJK Extensions B–I plus compatibility supplement | 2,306 | Noto Serif CJK SC Medium |
+| CJK Extensions B–I plus compatibility supplement | 2,307 | Noto Serif CJK SC Medium |
 | CJK compatibility ideographs (BMP) | 366 | Noto Serif CJK SC Medium |
 | CJK punctuation, radicals, bopomofo, strokes, forms | 779 | Noto Serif CJK SC Medium |
 | Hangul Syllables | 11,172 | Noto Serif CJK SC Medium |
@@ -246,3 +246,23 @@ for cp in (0x4E00, 0x9FFF, 0x3400, 0x2000B, 0x3002, 0xFF0C,
 print("total", len(cm), "glyphs", f["maxp"].numGlyphs)
 PY
 ```
+
+
+## U+2A00B 𪀋 (nià) - rare surname character
+
+| Item | Value |
+| --- | --- |
+| Code point | U+2A00B, CJK Unified Ideographs Extension B |
+| Reading | nià |
+| Use | A Lisu clan surname in Heyao village, Yongsheng County, Lijiang, Yunnan; the clan associates it with "bird" |
+| Standards | Unicode and GB 18030-2022; older font libraries often omit it |
+| Glyph name | `rare2A00B` |
+| Source | Hanazono Mincho B (20170904), GlyphWiki Project, SIL OFL 1.1 |
+| Metrics | 2000 UPM, advance 2000 (full-width 1em), bbox (230, -164, 1871, 1683) |
+| Contours | 8, 118 points |
+
+This is the only Extension B character added on top of the 2,306 characters
+that come from Noto Serif CJK SC. Extensions B through I are not fully
+covered. To add further rare characters, extend
+`assets/rare-cjk-glyphs.json` and re-run `scripts/add_rare_cjk.py`.
+

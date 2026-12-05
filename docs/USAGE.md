@@ -7,10 +7,10 @@ Four independent builds are shipped. Pick one; see
 
 | Version | TTF | WOFF2 | Glyphs |
 | --- | --- | --- | --- |
-| 1.0.0 cjk-only | `fonts/cjk-only/AnthropicSerifWebText-CJK-Only.ttf` (15.3 MB) | `fonts/cjk-only/AnthropicSerifWebText-CJK-Only.woff2` (6.9 MB) | 31,728 |
-| 1.0.0-bold cjk-only-bold | `fonts/cjk-only-bold/AnthropicSerifWebText-CJK-Only-Bold.ttf` (15.3 MB) | `fonts/cjk-only-bold/AnthropicSerifWebText-CJK-Only-Bold.woff2` (7.2 MB) | 31,728 |
-| 1.1.0 multilingual | `fonts/multilingual/AnthropicSerifWebText-Multilingual.ttf` (15.6 MB) | `fonts/multilingual/AnthropicSerifWebText-Multilingual.woff2` (7.0 MB) | 33,901 |
-| 1.2.0 full | `fonts/full/AnthropicSerifWebText-Full.ttf` (23.6 MB) | `fonts/full/AnthropicSerifWebText-Full.woff2` (8.4 MB) | 47,096 |
+| 1.0.0 cjk-only | `fonts/cjk-only/AnthropicSerifWebText-CJK-Only.ttf` (15.3 MB) | `fonts/cjk-only/AnthropicSerifWebText-CJK-Only.woff2` (6.9 MB) | 31,729 |
+| 1.0.0-bold cjk-only-bold | `fonts/cjk-only-bold/AnthropicSerifWebText-CJK-Only-Bold.ttf` (15.3 MB) | `fonts/cjk-only-bold/AnthropicSerifWebText-CJK-Only-Bold.woff2` (7.2 MB) | 31,729 |
+| 1.1.0 multilingual | `fonts/multilingual/AnthropicSerifWebText-Multilingual.ttf` (15.6 MB) | `fonts/multilingual/AnthropicSerifWebText-Multilingual.woff2` (7.0 MB) | 33,902 |
+| 1.2.0 full | `fonts/full/AnthropicSerifWebText-Full.ttf` (23.6 MB) | `fonts/full/AnthropicSerifWebText-Full.woff2` (8.4 MB) | 47,097 |
 
 **1.0.0-bold** exists for one reason: the Medium Chinese in 1.0.0 can look
 thin and pale beside the Western text. It has identical code points,
