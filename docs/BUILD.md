@@ -203,10 +203,10 @@ python3 - <<'PY'
 from fontTools.ttLib import TTFont
 
 builds = [
-    ("fonts/cjk-only/AnthropicSerifWebText-CJK-Only.ttf", 31724, 31595),
-    ("fonts/cjk-only-bold/AnthropicSerifWebText-CJK-Only-Bold.ttf", 31724, 31595),
-    ("fonts/multilingual/AnthropicSerifWebText-Multilingual.ttf", 33897, 33768),
-    ("fonts/full/AnthropicSerifWebText-Full.ttf", 47092, 46963),
+    ("fonts/cjk-only/AnthropicSerifWebText-CJK-Only.ttf", 31728, 31595),
+    ("fonts/cjk-only-bold/AnthropicSerifWebText-CJK-Only-Bold.ttf", 31728, 31595),
+    ("fonts/multilingual/AnthropicSerifWebText-Multilingual.ttf", 33901, 33768),
+    ("fonts/full/AnthropicSerifWebText-Full.ttf", 47096, 46963),
 ]
 for path, want_glyphs, want_codes in builds:
     f = TTFont(path)
@@ -225,7 +225,7 @@ for path, want_glyphs, want_codes in builds:
 PY
 ```
 
-Expected for 1.0.0 and 1.0.0-bold: 31,724 glyphs, 31,595 code points,
+Expected for 1.0.0 and 1.0.0-bold: 31,728 glyphs, 31,595 code points,
 Greek / kana / Hangul `MISSING`. The two must have **identical** cmap
 dictionaries; only the Chinese outlines differ. Verify that directly:
 
@@ -240,8 +240,8 @@ print("Chinese differs:",
       a["glyf"][a.getBestCmap()[0x4E00]] != b["glyf"][b.getBestCmap()[0x4E00]])
 ```
 
-For 1.1.0: 33,897 glyphs, 33,768 code points, Greek resolved, kana /
-Hangul still `MISSING`. For 1.2.0: 47,092 glyphs,
+For 1.1.0: 33,901 glyphs, 33,768 code points, Greek resolved, kana /
+Hangul still `MISSING`. For 1.2.0: 47,096 glyphs,
 46,963 code points, all six scripts resolved. All three retain 19 GSUB
 features, 2 GPOS features and four cmap subtables including a format 12
 table. Render a mixed string such as

@@ -6,10 +6,10 @@ family name and would conflict in the operating system font cache.
 
 | Directory | Version | Glyphs | Code points | Files |
 | --- | --- | --- | --- | --- |
-| `cjk-only/` | 1.0.0 | 31,724 | 31,595 | `AnthropicSerifWebText-CJK-Only.ttf` (15.3 MB), `.woff2` (6.9 MB) |
-| `cjk-only-bold/` | 1.0.0-bold | 31,724 | 31,595 | `AnthropicSerifWebText-CJK-Only-Bold.ttf` (15.3 MB), `.woff2` (7.2 MB) |
-| `multilingual/` | 1.1.0 | 33,897 | 33,768 | `AnthropicSerifWebText-Multilingual.ttf` (15.6 MB), `.woff2` (7.0 MB) |
-| `full/` | 1.2.0 | 47,092 | 46,963 | `AnthropicSerifWebText-Full.ttf` (23.6 MB), `.woff2` (8.4 MB) |
+| `cjk-only/` | 1.0.0 | 31,728 | 31,595 | `AnthropicSerifWebText-CJK-Only.ttf` (15.3 MB), `.woff2` (6.9 MB) |
+| `cjk-only-bold/` | 1.0.0-bold | 31,728 | 31,595 | `AnthropicSerifWebText-CJK-Only-Bold.ttf` (15.3 MB), `.woff2` (7.2 MB) |
+| `multilingual/` | 1.1.0 | 33,901 | 33,768 | `AnthropicSerifWebText-Multilingual.ttf` (15.6 MB), `.woff2` (7.0 MB) |
+| `full/` | 1.2.0 | 47,096 | 46,963 | `AnthropicSerifWebText-Full.ttf` (23.6 MB), `.woff2` (8.4 MB) |
 
 ## cjk-only (1.0.0)
 
@@ -26,7 +26,7 @@ Use this when you only need Chinese and want the smallest file.
 
 **Same coverage, heavier Chinese.** This build exists because the Medium
 Chinese in 1.0.0 can look thin and pale next to the upstream Latin. It has
-the **exact same 31,595 code points, 31,724 glyphs, 2000 UPM advances,
+the **exact same 31,595 code points, 31,728 glyphs, 2000 UPM advances,
 720 Latin outlines and 19 GSUB / 2 GPOS features** as 1.0.0. The only
 difference is the CJK source weight: Noto Serif CJK SC **Bold** (wght 700)
 instead of Medium.

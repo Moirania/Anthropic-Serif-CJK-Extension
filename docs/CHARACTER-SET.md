@@ -9,10 +9,10 @@ Earlier builds are strict subsets:
 
 | Build | Added | Glyphs | Code points | Excludes |
 | --- | --- | --- | --- | --- |
-| 1.0.0 cjk-only | 31,004 | 31,724 | 31,595 | all LGC, kana, Hangul, CJK extra symbols |
-| 1.0.0-bold cjk-only-bold | 31,004 | 31,724 | 31,595 | same as 1.0.0 (weight variant only) |
-| 1.1.0 multilingual | 33,177 | 33,897 | 33,768 | kana, Hangul, CJK extra symbols |
-| 1.2.0 full | 46,372 | 47,092 | 46,963 | nothing from either source |
+| 1.0.0 cjk-only | 31,004 | 31,728 | 31,595 | all LGC, kana, Hangul, CJK extra symbols |
+| 1.0.0-bold cjk-only-bold | 31,004 | 31,728 | 31,595 | same as 1.0.0 (weight variant only) |
+| 1.1.0 multilingual | 33,177 | 33,901 | 33,768 | kana, Hangul, CJK extra symbols |
+| 1.2.0 full | 46,372 | 47,096 | 46,963 | nothing from either source |
 
 **1.0.0-bold has exactly the same cmap as 1.0.0**, glyph for glyph and code
 point for code point; every range table below applies identically to both.
@@ -28,7 +28,7 @@ comparison.
 | Metric | Value |
 | --- | --- |
 | Code points added | 46,372 |
-| Glyphs in the composite font | 47,092 |
+| Glyphs in the composite font | 47,096 |
 | Addressable code points (best cmap) | 46,963 |
 | Highest code point | U+3106C |
 | Non-BMP code points via format 12 cmap | 2,619 |
